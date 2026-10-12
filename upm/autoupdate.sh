@@ -24,4 +24,4 @@ while [ $metered_connection = true ]; do
 	esac
 done
 
-upm update
+elogind-inhibit --what="sleep:shutdown" --why="system update in progress" upm update
