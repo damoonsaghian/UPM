@@ -5,7 +5,6 @@ upmi ssh # needed for "ssh-keygen" and publishing to hashbang
 
 upmx -cmd upm upm.sh
 upmx -cmd upmb upmb.sh
-upmx -cmd unet unet.sh
 
 # doas rule for upm
 
