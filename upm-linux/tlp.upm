@@ -1,3 +1,7 @@
 # https://github.com/linrunner/TLP
 # no perl
 
+# https://linrunner.de/tlp/
+# rfkill wwan when wifi is connected; reenable it when wifi is disconnected
+# rfkill wifi and wwan, when lan is connected; reenable them when lan is disconnected
+
