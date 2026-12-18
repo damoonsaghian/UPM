@@ -54,6 +54,8 @@ exit
 # during update, skip packages in the finished list
 # at the end remove packages that are not in the list
 
+# for apps installed from untrusted sources, the executable is sandboxed using bubblewrap
+
 # reproducible builds
 # during building, a .bdep file will be created that contains all the build dependencies and their versions,
 # 	in the order mentioned in the .upm file
