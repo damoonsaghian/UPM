@@ -1,10 +1,8 @@
-upmi gnunet
-upmi curl
-upmi git
-upmi ssh # needed for "ssh-keygen" and publishing to hashbang
-
-upmx -cmd upm upm.sh
-upmx -cmd upmb upmb.sh
+# deps:
+# gnunet
+# curl
+# git
+# ssh # needed for "ssh-keygen" and publishing to hashbang
 
 # doas rule for upm
 
