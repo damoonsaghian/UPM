@@ -1,0 +1,35 @@
+Unios (unified operating system) is based on Chimera Linux
+its package manager and build system is UPM (unified package manager) which combines:
+	apk, cbuild, bwrap, and gnunet
+
+to install Unios, boot into a Chimera Linux live image, and run:
+; doas sh ./upm/install.sh
+
+the graphical shell of Unios is Ushell, which provides a main panel and a status bar
+the main panel can be toggled by pressing "alt space" or "super" ("mod2 mod1"), showing all available applications
+to go to previous application, press "alt tab" ("mod1 mod2")
+applications can be selected by typing their name, or using the arrow keys
+	some characters in an application's name, are slightly highlighted
+	entering them is enough to select that application
+	to reset the selection, press "backspace"
+press "space" or "enter" to open the selected application in its own workspace
+any extra windows opened by the application, will be shown in a modal floating window
+
+the first item in the main panel is "system" where user can control:
+, session (lock, suspend, exit, reboot, poweroff)
+, connections
+, display
+, timezone
+, passwords
+, packages (install, remove, update, create an installation media)
+, backup (create, restore)
+
+to have a really fail'safe system, redundant units are necessary
+you can create a backup on a removable storage device
+backups will be done using "BTRFS send", so they will be incremental and fast
+the backup device is encrypted, and contains a backup of your home directory
+	dencryption can be done using a password, as well as a key stored on the computer
+each time the device is connected, the backup procedure will be run automatically
+even in case of bit rot for data in home directory, this procedure repairs it automatically
+this backup can easily be restored on a new system
+these systems will then form an F2F network using GNUnet, through which they will be synced to each other
