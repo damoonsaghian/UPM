@@ -1,9 +1,0 @@
-# systemd-boot
-
-# create initramfs containing:
-# , the modules and firmwares needed to access the storage device where root resides
-# , libc
-# , sh, mount, and blkid, eudev
-# https://github.com/illiliti/tinyramfs
-# https://gitlab.alpinelinux.org/alpine/mkinitfs
-# https://manned.org/man/alpine-3.23/mkinitfs-bootparam.7
