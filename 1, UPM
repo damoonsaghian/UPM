@@ -1,5 +1,0 @@
-unified package manager based on Chimera Linux
-apk + cbuild + bwrap + gnunet
-
-boot into a Chimera Linux live image, and run:
-; doas sh ./chimera.sh
