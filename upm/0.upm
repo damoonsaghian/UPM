@@ -1,8 +1,4 @@
-# deps:
-# gnunet
-# curl
-# git
-# ssh # needed for "ssh-keygen" and publishing to hashbang
+# deps: gnunet curl git ssh (needed for "ssh-keygen" and publishing to hashbang)
 
 # doas rule for upm
 

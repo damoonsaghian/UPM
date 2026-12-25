@@ -9,7 +9,8 @@
 # inhibit suspend/shutdown during operations
 # https://systemd.io/INHIBITOR_LOCKS/
 
-# for apps installed from unofficial sources, the executable is sandboxed using bubblewrap
+# packages from unofficial sources will be installed to /usr/local
+# and their executables are sandboxed using bubblewrap
 # https://wiki.archlinux.org/title/Bubblewrap
 # https://bxt.rs/blog/easy-sandboxing-on-linux-with-bubblewrap/
 # https://sloonz.github.io/posts/sandboxing-2/
@@ -31,6 +32,10 @@
 # if gn_namespace is revoked try the alternative ones from .data/gnunet/$gn_namespace
 # also print a warning
 
+# atomic updates
+# create a BTRFS subvolume for new /usr
+# create a new sdboot entry file with new kernel and initramfs and usrflags=
+
 # reproducible builds
 # during building, a .bdep file will be created that contains all the build dependencies and their versions,
 # 	in the order mentioned in the .upm file
@@ -43,6 +48,8 @@
 
 [ -z "$ARCH" ] && ARCH="$(uname --machine)"
 
+# upm run as normal user
+# https://gitlab.nura.eco/nura/coldbrew
 if [ "$(id -u)" = 0 ]; then
 	state_dir="$UPM_ROOT"/var/lib
 	cache_dir="$UPM_ROOT"/var/cache
