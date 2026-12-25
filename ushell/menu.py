@@ -3,6 +3,10 @@ from typing import Any
 
 from gi.repository import Gio as gio
 
+# scroll window
+# scrollbar is disabled
+# progress lines at top and bottom are used to show scroll amount
+
 class Menu(gtk.Flowbox):
 	def __init__(self, items :list[MenuItem]):
 		self.apps_list :list[SwayApp] = []

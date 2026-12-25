@@ -40,6 +40,14 @@ def setup_swapp(ushell :gtk.Application, naview :adw.NavigationView):
 	
 	swapp('uni.Uni')
 	
+	# in installer mode, open ushell's main panel
+	# and instead of "system", the first item in the main panel is "installer":
+	# , install
+	# , connections
+	# , timezone
+	# , display
+	# , session (lock, suspend, exit, reboot, poweroff)
+	
 	menu = Menu()
 	# model is made from system, and application's desktop files
 	# the factory produces items that when activated:
