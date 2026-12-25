@@ -4,13 +4,6 @@ echo "this will create a bootable installer, on a removable storage device"
 # ask the user to choose a removable storage device
 device_name=
 
-command -c usm || {
-	usm() {
-		# implement "usm mkefi" and "usm mount" using udisks
-		# https://storaged.org/udisks/docs/ref-dbus.html
-	}
-}
-
 # format a removable storage device and mount it
 usm mkefi "$device_name"
 # mount the partition:
@@ -67,7 +60,7 @@ tpm2tools
 utils
 upm
 ushell" | while read -r pkg_name; do
-	ROOT_DIR="$wdir"/initfs sh "$script_dir"/upm.sh install "$pkg_name"
+	ROOT_DIR="$wdir"/initfs upm add "$pkg_name"
 done
 
 usm umount $target

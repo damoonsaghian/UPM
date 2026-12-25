@@ -1,8 +1,5 @@
 #!/usr/bin/env sh
-
-# apk + cbuild + doas + bwrap + atomic /usr + gnunet
-
-# if cbuild container duplicates package files, implement a container builder that hardlinks required files from host
+set -e
 
 # notifications: error, update process, update finished
 
@@ -68,6 +65,8 @@ upm_download() {
 upm_build() {
 	# search for ".upm" in "$project_dir"
 	# the first one found, plus those sibling directories containing a .upm, are the packages to be built
+	
+	# if cbuild container duplicates package files, implement a container builder that hardlinks required files from host
 }
 
 upm_del() {
@@ -90,8 +89,6 @@ upm_update() {
 	# fwupdmgr update
 }
 
-upm_mkinst() {}
-
 upm_publish() {
 	# keep two versions in repo
 	
@@ -109,18 +106,16 @@ upm_publish() {
 # upm will search for upm files in the project directory and the first level of sub'directories
 
 case $1 in
-install) apk add $2 ;;
-remove) apk del $2 ;;
+add) apk add $2 ;;
+del) apk del $2 ;;
 update)	upm_update ;;
 find) apk search $2 ;;
 *)
 	echo "usage guide:"
 	echo "	upm build [<project-path>]"
-	echo "	upm build <gnunet-namespace> <package-name>"
-	echo "	upm import <gnunet-namespace> <package-name>"
-	echo "	upm download <gnunet-namespace> <package-name>"
-	echo "	upm install <gnunet-namespace> <package-name>"
-	echo "	upm remove <gnunet-namespace> <package-name>"
+	echo "	upm build [<gnunet-namespace>] <package-name>"
+	echo "	upm add [<gnunet-namespace>] <package-name>"
+	echo "	upm del [<gnunet-namespace>] <package-name>"
 	echo "	upm update"
 	echo "	upm find"
 	echo "	upm findapp"

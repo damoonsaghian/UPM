@@ -1,6 +1,27 @@
 # creates a Chimera Linux based system, with Ushell and Uni as the user interface
 
+set -e
 script_dir="$(dirname "$(readlink -f "$0")")"
+
+[ $(id -u) = 0 ] || {
+	state_dir="$XDG_STATE_HOME"
+	[ -z "$state_dir" ] && state_dir="$HOME"/.local/state
+	mkdir -p "$state_dir"/upm
+	
+	# obtain gnunet namespaces from "$script_dir"/../.data/gnunet
+	# and put it into "$state_dir"/upm/config (as default namespace)
+	gnunet_namespace="$(cat "$scripr_dir"/../.data/gnunet/namespace)"
+	if [ -n "$gnunet_namespace" ]; then
+		echo "$gnunet_namespace" > "$state_dir"/upm/config
+		python3 "$script_dir"/upm.py install "$gnunet_namespace" upm
+	fi
+	
+	cp "$script_dir"/upm.sh "$HOME"/.local/bin/upm
+	chmod +x "$HOME"/.local/bin/upm
+	
+	# crond user service
+	# echo '* * * * * ID=autoupdate FREQ=1d/5m autoupdate' > "$HOME"/.config/cron.d/autoupdate
+}
 
 # when "$0" is not "upm", the installer is runing in Chimera Linux, not Unics, so:
 # , there is no upm on the system, use apk
@@ -15,14 +36,6 @@ script_dir="$(dirname "$(readlink -f "$0")")"
 
 # obtain gnunet namespaces from "$script_dir"/../.data/gnunet
 # and put it into "$new_root"/var/lib/upm/config (as default namespace)
-
-#echo "UPM will try to download binary packages (instead of building from source), if they are available for your system"
-#printf "do you want to always built packages from source? (y/N) "
-#read -r ans
-#if [ "$ans" = y ]; then
-#	mkdir -p "$new_root"/var/lib/upm
-#	echo "build'from'src" > "$new_root"/var/lib/upm/config
-#fi
 
 echo; echo "available storage devices:"
 lsblk --nodep -o NAME,SIZE,MODEL | while read -r line; do printf "\t$line\n"; done
