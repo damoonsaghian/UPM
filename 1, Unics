@@ -1,4 +1,4 @@
-Unics (united core software) is an operating system based on Chimera Linux
+Unics (united core softwares) is an operating system based on Chimera Linux
 its package manager and build system is UPM (Unics package manager)
 UPM is based on "apk" and "cbuild" from Chimera Linux, and adds a few things like:
 , atomic updates
@@ -7,7 +7,7 @@ UPM is based on "apk" and "cbuild" from Chimera Linux, and adds a few things lik
 , sandbox for executables in packages installed from unofficial sources
 
 to install Unics, boot into a Chimera Linux live image, and run:
-; doas sh ./uinst/1.sh
+; doas sh ./upm/install.sh
 
 the graphical shell of Unics is Ushell, which provides a main panel and a status bar
 the main panel can be toggled by pressing "alt space" or "super" ("mod2 mod1"), showing all available applications
