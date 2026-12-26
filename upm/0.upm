@@ -1,6 +1,6 @@
-# deps: gnunet curl git ssh (needed for "ssh-keygen" and publishing to hashbang)
+# deps: apk curl ssh (needed for "ssh-keygen" and publishing to hashbang) gnunet
 
 # doas rule for upm
 
 # autoupdate crond file
-# echo '* * * * * ID=autoupdate FREQ=1d/5m autoupdate' > /etc/cron.d/autoupdate
+# echo '* * * * * ID=autoupdate FREQ=1d/5m upm autoupdate' > /etc/cron.d/autoupdate

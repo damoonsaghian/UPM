@@ -217,6 +217,8 @@ default=wlr;gnome;gtk
 org.freedesktop.impl.portal.Inhibit=none
 " > "$new_root"/usr/local/share/xdg-desktop-portal/sway-portals.conf
 
+# if "$0" is upm, just install ushell and uni and skip to the message at the end
+
 script_dir="$(dirname "$(readlink -f "$0")")"
 
 cp -r "$script_dir"/ushell "$new_root"/usr/local/share/

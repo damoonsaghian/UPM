@@ -57,12 +57,24 @@ else
 	[ -z "$cache_dir" ] && cache_dir="$HOME"/.cache
 fi
 
+# ensure single instance for mutating operations
+ensure_single_instance() {
+	[ -e /tmp/lock.upm ] && {
+		# ask user if she wants to remove the lock, and exit if not
+		exit
+	}
+	trap "trap - EXIT; rm /tmp/lock.upm" EXIT INT TERM QUIT HUP PIPE
+	touch /tmp/lock.upm
+}
+
 upm_download() {
+	ensure_single_instance
 	# download source packages into "$cache_dir"/upm/pkgs-src/<pkg-name>/
 	# download built packages into  "$cache_dir"/upm/pkgs-built/<pkg-name>/
 }
 
 upm_build() {
+	ensure_single_instance
 	# search for ".upm" in "$project_dir"
 	# the first one found, plus those sibling directories containing a .upm, are the packages to be built
 	
@@ -70,6 +82,7 @@ upm_build() {
 }
 
 upm_del() {
+	ensure_single_instance
 	# if 'test "$(id -u)" = 0'
 	# exit if package_name is: acpid bash bluez chrony dash dbus dte eudev fwupd gnunet systemd-boot linux netman dinit
 	# 	upm tz util-linux
@@ -77,6 +90,7 @@ upm_del() {
 }
 
 upm_update() {
+	ensure_single_instance
 	apk update
 	apk upgrade
 	# if interactive, and fwupd has updates available, ask user whether to update firmware
@@ -87,6 +101,32 @@ upm_update() {
 	# fwupdmgr refresh
 	# fwupdmgr get-updates
 	# fwupdmgr update
+}
+
+upm_autoupdate() {
+	ensure_single_instance
+	
+	# exit if system runiing time is less then 5 min
+	
+	[ -e /sys/class/power_supply/BAT0 ] &&
+			[ "$(cat /sys/class/power_supply/BAT0/status)" = Discharging ] &&
+			[ "$(cat /sys/class/power_supply/BAT0/capacity)" -lt 30 ] &&
+			# watch cat /sys/class/power_supply/BAT0/status and when it's Charging, continue
+		
+	# if net is down, wait for it to get up
+	
+	# do not run autoupdate on metered connection
+	metered_connection=true
+	while [ $metered_connection = true ]; do
+		case nmcli --terse --field METERED general in
+			yes*)
+				# wait for network change
+				;;
+			*) metered_connection = false ;;
+		esac
+	done
+	
+	elogind-inhibit --what="sleep:shutdown" --why="system update in progress" upm update
 }
 
 upm_publish() {
